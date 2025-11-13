@@ -1,0 +1,11 @@
+# Railway-specific Python runtime configuration
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+startCommand = "uvicorn main_FastAPI:app --host 0.0.0.0 --port $PORT"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
+healthcheckPath = "/healthz"
+healthcheckTimeout = 300
+

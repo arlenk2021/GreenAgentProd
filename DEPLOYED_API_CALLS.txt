@@ -1,0 +1,256 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    🚂 RAILWAY DEPLOYMENT COMPLETE! 🎉                        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🌐 YOUR DEPLOYMENT URL:
+   https://greenagentdemo-production.up.railway.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📡 AVAILABLE API ENDPOINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Core Endpoints:
+   GET  https://greenagentdemo-production.up.railway.app/           (A2A standard)
+   GET  https://greenagentdemo-production.up.railway.app/agent_card (legacy)
+   POST https://greenagentdemo-production.up.railway.app/agent/card
+   GET  https://greenagentdemo-production.up.railway.app/healthz
+   POST https://greenagentdemo-production.up.railway.app/reset
+   GET  https://greenagentdemo-production.up.railway.app/status
+
+✅ Frontend API Endpoints:
+   POST https://greenagentdemo-production.up.railway.app/api/agents/card
+   POST https://greenagentdemo-production.up.railway.app/api/launcher/status
+
+✅ A2A Protocol:
+   POST https://greenagentdemo-production.up.railway.app/
+   POST https://greenagentdemo-production.up.railway.app/send_message
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 CURL EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Get Agent Card
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/agent/card
+
+Response:
+{
+  "name": "Ecom_GreenAgent",
+  "version": "1.0.0",
+  "description": "Mock e-commerce assessment agent",
+  "protocols": {
+    "a2a": {
+      "message_kinds": ["message"],
+      "reset": true
+    }
+  }
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. Health Check
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl https://greenagentdemo-production.up.railway.app/healthz
+
+Response:
+{
+  "status": "healthy",
+  "agent": "Ecom_GreenAgent"
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. Reset Agent State
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/reset
+
+Response:
+{
+  "status": "reset",
+  "message": "Agent state cleared"
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. Send A2A Message (Baseline Assessment)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/send_message \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "1",
+    "method": "send_message",
+    "params": {
+      "message": {
+        "role": "user",
+        "parts": [{
+          "kind": "text",
+          "text": "{\"user_id\": 1, \"use_baseline\": true, \"environment_base\": \"https://green-agent-production.up.railway.app\"}"
+        }]
+      }
+    }
+  }'
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. Benchmark Mode (Test Multiple Users)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/send_message \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "2",
+    "method": "send_message",
+    "params": {
+      "message": {
+        "role": "user",
+        "parts": [{
+          "kind": "text",
+          "text": "{\"mode\": \"benchmark\", \"num_users\": 5, \"use_baseline\": true, \"environment_base\": \"https://green-agent-production.up.railway.app\"}"
+        }]
+      }
+    }
+  }'
+
+Response (example):
+{
+  "jsonrpc": "2.0",
+  "id": "2",
+  "result": {
+    "role": "assistant",
+    "parts": [{
+      "kind": "text",
+      "text": "Benchmark Complete ✅ (Mode: BASELINE)\n\nTested 5 users\n\nAverage Metrics:\n- F1 Score: 0.357\n- Precision: 0.425\n- Recall: 0.312\n..."
+    }]
+  }
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. With White Agent (External Agent Assessment)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/send_message \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "3",
+    "method": "send_message",
+    "params": {
+      "message": {
+        "role": "user",
+        "parts": [{
+          "kind": "text",
+          "text": "{\"user_id\": 100825, \"use_baseline\": false, \"white_agent_url\": \"https://your-white-agent.up.railway.app\", \"environment_base\": \"https://green-agent-production.up.railway.app\"}"
+        }]
+      }
+    }
+  }'
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. Fetch Agent Card (Frontend API)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/api/agents/card \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_url": "https://your-agent.up.railway.app"
+  }'
+
+Response:
+{
+  "success": true,
+  "agent_card": {
+    "name": "YourAgent",
+    "version": "1.0.0",
+    ...
+  },
+  "agent_url": "https://your-agent.up.railway.app"
+}
+
+Error Response (400/502/504/500):
+{
+  "detail": "Error message describing the issue"
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. Check Launcher Status (Frontend API)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+curl -X POST https://greenagentdemo-production.up.railway.app/api/launcher/status
+
+Response:
+{
+  "online": true,
+  "status": "server up, with agent running",
+  "agent": "GreenAgent-Henry",
+  "timestamp": "2024-01-15T10:30:00.000Z"
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  ENVIRONMENT VARIABLES (Already Set)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ ECOM_API_BASE="https://green-agent-production.up.railway.app"
+✅ USE_REAL_API="true"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧 RAILWAY COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+View logs:        railway logs
+Follow logs:      railway logs --follow
+Check status:     railway status
+View variables:   railway variables
+Redeploy:         railway up
+Open dashboard:   railway open
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 PYTHON EXAMPLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+import requests
+
+# URL
+url = "https://greenagentdemo-production.up.railway.app"
+
+# 1. Get agent card
+response = requests.post(f"{url}/agent/card")
+print(response.json())
+
+# 2. Health check
+response = requests.get(f"{url}/healthz")
+print(response.json())
+
+# 3. Reset
+response = requests.post(f"{url}/reset")
+print(response.json())
+
+# 4. Send A2A message (baseline assessment)
+response = requests.post(
+    f"{url}/send_message",
+    json={
+        "jsonrpc": "2.0",
+        "id": "1",
+        "method": "send_message",
+        "params": {
+            "message": {
+                "role": "user",
+                "parts": [{
+                    "kind": "text",
+                    "text": '{"user_id": 1, "use_baseline": true, "environment_base": "https://green-agent-production.up.railway.app"}'
+                }]
+            }
+        }
+    }
+)
+print(response.json())
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ VERIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Agent Card:     Working
+✅ Health Check:   Working  
+✅ Reset:          Working
+✅ A2A Protocol:   Working
+✅ Integration:    Connected to https://green-agent-production.up.railway.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 Your green agent is live and ready to accept assessment requests!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

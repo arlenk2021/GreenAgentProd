@@ -1,0 +1,84 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                           🚀 RAILWAY QUICK REFERENCE                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+📍 RAILWAY URL
+   https://green-agent-production.up.railway.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 QUICK STATUS CHECK
+   ./check_railway.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧪 RUN TESTS
+   python test_railway_connection.py      # Test all endpoints (11 tests)
+   python test_end_to_end.py              # Test integration flow
+   python verify_railway_integration.py   # Verify code integration
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 START SERVERS
+   python main_FastAPI.py                 # FastAPI on localhost:8000
+   python main_A2A.py                     # A2A on localhost:9001
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 RAILWAY ENDPOINTS
+
+   Health & Info:
+   GET  /mock/healthz                     # Health check
+   GET  /agent_card                       # Agent info
+
+   Search:
+   GET  /search?q=milk&limit=5            # Search products
+
+   Cart (Mock Mode):
+   POST /mock/cart/add                    # Add to cart
+   POST /mock/checkout?user_id=X          # Checkout
+
+   Cart (Real API):
+   POST /cart/add                         # Add to cart
+   GET  /cart?agent_key=X                 # Get cart
+   POST /checkout                         # Checkout
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 EXAMPLE CURL COMMANDS
+
+   # Health check
+   curl https://green-agent-production.up.railway.app/mock/healthz
+
+   # Search products
+   curl "https://green-agent-production.up.railway.app/search?q=banana&limit=3"
+
+   # Add to cart (Real API)
+   curl -X POST https://green-agent-production.up.railway.app/cart/add \
+     -H "Content-Type: application/json" \
+     -d '{
+       "agent_key": "test_123",
+       "items": [{"product_id": 68, "qty": 2}]
+     }'
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️  CONFIGURATION (.env)
+
+   ECOM_API_BASE="https://green-agent-production.up.railway.app"
+   USE_REAL_API="true"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 DOCUMENTATION
+
+   RAILWAY_STATUS.md                      # Detailed status
+   RAILWAY_VERIFICATION_COMPLETE.md       # Complete guide
+   docs/fastAPI_demo_guide.md             # API demos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ STATUS: ALL SYSTEMS OPERATIONAL (100% test success rate)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

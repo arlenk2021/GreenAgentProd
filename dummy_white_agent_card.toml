@@ -1,0 +1,27 @@
+name                = "Dummy White Agent" 
+description         = '''
+
+dummy_white
+
+'''
+url                 = "http://0.0.0.0:9002" # e.g. http://111.111.111.111:8000/
+version             = "1.0.0"
+
+defaultInputModes   = ["text"]
+defaultOutputModes  = ["text"]
+
+[capabilities]
+input = ["text"]
+output = ["text"]
+streaming = false
+
+[[skills]]
+id          = "dummy_white"
+name        = "dummy_white"
+description = "dummy_white"
+tags        = ["testing"]
+examples    = ["dummy_white"]
+
+[protocols.a2a]
+message_kinds = ["message"]
+reset = true

@@ -1,0 +1,198 @@
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                    🚂 RAILWAY DEPLOYMENT CHEAT SHEET                          ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+═══════════════════════════════════════════════════════════════════════════════
+🚀 DEPLOY NOW
+═══════════════════════════════════════════════════════════════════════════════
+
+   Automated (Recommended):
+   ./deploy_railway.sh
+
+   Manual Steps:
+   1. railway login
+   2. railway init          # or: railway link
+   3. railway variables --set ECOM_API_BASE="https://green-agent-production.up.railway.app"
+   4. railway variables --set USE_REAL_API="true"
+   5. railway up
+   6. railway domain        # Get your URL
+
+═══════════════════════════════════════════════════════════════════════════════
+🌐 YOUR DEPLOYMENT URL
+═══════════════════════════════════════════════════════════════════════════════
+
+   Format:  https://[project-name]-production.up.railway.app
+   
+   Get it:  railway domain
+
+═══════════════════════════════════════════════════════════════════════════════
+📡 API ENDPOINTS (Replace [YOUR_URL] with your actual Railway URL)
+═══════════════════════════════════════════════════════════════════════════════
+
+   Core:
+   GET  https://[YOUR_URL]/agent_card
+   GET  https://[YOUR_URL]/healthz
+   POST https://[YOUR_URL]/reset
+
+   Tasks:
+   GET  https://[YOUR_URL]/prompt?user_id=1
+   GET  https://[YOUR_URL]/make_task?user_id=1
+   POST https://[YOUR_URL]/task
+   POST https://[YOUR_URL]/assess_many
+
+   Monitoring:
+   GET  https://[YOUR_URL]/runs
+   GET  https://[YOUR_URL]/summary
+
+   A2A Protocol:
+   POST https://[YOUR_URL]/send_message
+   POST https://[YOUR_URL]/a2a/send_message
+
+═══════════════════════════════════════════════════════════════════════════════
+🧪 TEST COMMANDS (After Deployment)
+═══════════════════════════════════════════════════════════════════════════════
+
+   # Set your URL first
+   export URL="https://your-deployment.up.railway.app"
+
+   # Test agent card
+   curl $URL/agent_card | jq
+
+   # Test health
+   curl $URL/healthz | jq
+
+   # Get user prompt
+   curl "$URL/prompt?user_id=1" | jq
+
+   # Generate task
+   curl "$URL/make_task?user_id=1" | jq '.task' > task.json
+
+   # Run assessment
+   curl -X POST $URL/task \
+     -H "Content-Type: application/json" \
+     -d @task.json | jq
+
+   # View runs
+   curl $URL/runs | jq
+
+═══════════════════════════════════════════════════════════════════════════════
+⚙️  ENVIRONMENT VARIABLES (Set on Railway)
+═══════════════════════════════════════════════════════════════════════════════
+
+   Required:
+   ECOM_API_BASE="https://green-agent-production.up.railway.app"
+   USE_REAL_API="true"
+
+   Optional:
+   WHITE_AGENT_NAME="baseline-rebuy"
+   PRODUCTS_CSV="dataset/ic_products.csv"
+   ORDERS_CSV="dataset/super_shortened_orders_products_combined.csv"
+
+   Set via CLI:
+   railway variables --set KEY="VALUE"
+
+═══════════════════════════════════════════════════════════════════════════════
+🔧 USEFUL COMMANDS
+═══════════════════════════════════════════════════════════════════════════════
+
+   railway logs              # View live logs
+   railway logs --follow     # Follow logs in real-time
+   railway open              # Open dashboard in browser
+   railway status            # Check deployment status
+   railway variables         # List environment variables
+   railway domain            # Get/set domain
+   railway up                # Deploy/redeploy
+   railway down              # Stop deployment
+   railway run bash          # SSH into deployment
+   railway whoami            # Check logged-in user
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 EXAMPLE: COMPLETE DEPLOYMENT FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+   # 1. Login
+   railway login
+
+   # 2. Create new project
+   railway init
+
+   # 3. Set environment variables
+   railway variables --set ECOM_API_BASE="https://green-agent-production.up.railway.app"
+   railway variables --set USE_REAL_API="true"
+
+   # 4. Deploy
+   railway up
+
+   # 5. Get URL
+   URL=$(railway domain)
+   echo "Deployed at: https://$URL"
+
+   # 6. Test it
+   curl https://$URL/agent_card | jq '.name'
+
+   # 7. View logs
+   railway logs --follow
+
+═══════════════════════════════════════════════════════════════════════════════
+🎯 POST-DEPLOYMENT VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+   ✅ Agent card responds:
+      curl https://[YOUR_URL]/agent_card
+
+   ✅ Health check passes:
+      curl https://[YOUR_URL]/healthz
+
+   ✅ Can generate tasks:
+      curl "https://[YOUR_URL]/make_task?user_id=1"
+
+   ✅ Can run assessments:
+      curl -X POST https://[YOUR_URL]/task -d @task.json
+
+═══════════════════════════════════════════════════════════════════════════════
+🔄 UPDATE DEPLOYMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+   After code changes:
+   
+   git add .
+   git commit -m "Update code"
+   railway up
+   
+   # Or if auto-deploy is enabled:
+   git push
+
+═══════════════════════════════════════════════════════════════════════════════
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+   Check logs:
+   railway logs --follow
+
+   Check status:
+   railway status
+
+   Check variables:
+   railway variables
+
+   Restart:
+   railway up --detach
+
+   SSH into container:
+   railway run bash
+
+═══════════════════════════════════════════════════════════════════════════════
+📞 SUPPORT RESOURCES
+═══════════════════════════════════════════════════════════════════════════════
+
+   Railway Docs:     https://docs.railway.app
+   Dashboard:        https://railway.app/dashboard
+   CLI Help:         railway help
+   Your Deployment:  See DEPLOY_TO_RAILWAY.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 Ready to deploy! Run: ./deploy_railway.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+
